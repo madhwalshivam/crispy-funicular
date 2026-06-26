@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-ink-soft py-24 sm:py-32">
+    <section id="contact" className="relative overflow-hidden bg-ink-soft section-y">
       <div className="pointer-events-none absolute -left-20 top-0 h-96 w-96 rounded-full bg-brand/10 blur-[140px]" />
       <div className="container-x relative">
         <SectionHeading
@@ -33,12 +33,12 @@ export default function Contact() {
           description="Tell us your goal and we'll build the path. A coach replies within 24 hours."
         />
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="section-gap grid gap-6 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Form */}
           <Reveal direction="right">
             <form
               onSubmit={onSubmit}
-              className="rounded-3xl border border-line bg-surface/50 p-7 shadow-premium sm:p-9"
+              className="card-radius border border-line bg-surface/50 card-pad shadow-premium"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Name" name="name" placeholder="Your full name" required />

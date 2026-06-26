@@ -6,7 +6,7 @@ import Icon from "./ui/Icon";
 
 export default function Programs() {
   return (
-    <section id="programs" className="relative bg-ink-soft py-24 sm:py-32">
+    <section id="programs" className="relative bg-ink-soft section-y">
       <div className="container-x">
         <SectionHeading
           eyebrow="Our Programs"
@@ -15,35 +15,40 @@ export default function Programs() {
           description="Whatever your level, there's a Gravics path engineered to get you there — structured, progressive and coach-backed."
         />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="section-gap grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {programs.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
               <article
-                className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`group relative flex h-full flex-col overflow-hidden card-radius card-pad transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.65)] ${
                   p.featured
-                    ? "border-brand/50 bg-gradient-to-b from-brand/15 to-surface red-glow"
-                    : "border-line bg-surface/50 hover:border-brand/40 hover:shadow-premium"
+                    ? "bg-gradient-to-br from-brand/[0.14] via-surface/40 to-surface/30"
+                    : "bg-surface/35 hover:bg-surface/50"
                 }`}
               >
-                <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-0" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                <div
+                  className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-3xl transition-opacity duration-500 ${
+                    p.featured ? "bg-brand/20 opacity-100" : "bg-brand/10 opacity-0 group-hover:opacity-100"
+                  }`}
+                />
 
-                <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+                <div className="relative flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white sm:h-14 sm:w-14">
                     <Icon name={p.icon} className="h-6 w-6" />
                   </span>
-                  <span className="rounded-full border border-line px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-mute">
+                  <span className="rounded-full bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-mute">
                     {p.tag}
                   </span>
                 </div>
 
-                <h3 className="mt-6 font-heading text-2xl font-semibold uppercase tracking-wide text-white">
+                <h3 className="relative mt-6 font-heading text-2xl font-semibold uppercase tracking-wide text-white">
                   {p.title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-mute">{p.description}</p>
+                <p className="relative mt-3 flex-1 text-sm leading-relaxed text-mute">{p.description}</p>
 
                 <a
                   href="#contact"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brand"
+                  className="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brand"
                 >
                   Start this program
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -54,19 +59,21 @@ export default function Programs() {
 
           {/* CTA tile */}
           <Reveal delay={programs.length * 0.08}>
-            <article className="flex h-full flex-col justify-between rounded-3xl border border-line bg-gradient-to-br from-brand to-brand-dark p-7 shadow-brand">
+            <article className="group relative flex h-full flex-col justify-between overflow-hidden card-radius bg-gradient-to-br from-brand/[0.18] via-surface/45 to-surface/35 card-pad transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.65)]">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-brand/25 blur-3xl" />
               <div>
-                <h3 className="font-heading text-2xl font-semibold uppercase tracking-wide text-white">
+                <h3 className="relative font-heading text-2xl font-semibold uppercase tracking-wide text-white">
                   Not sure where to start?
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/85">
+                <p className="relative mt-3 text-sm leading-relaxed text-white/80">
                   Book a free consultation and we&apos;ll map the perfect program to your goals,
                   schedule and current level.
                 </p>
               </div>
               <a
                 href="#contact"
-                className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]"
+                className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-dark hover:shadow-[0_0_30px_-8px_rgba(214,0,0,0.8)]"
               >
                 Book Free Consultation
                 <ArrowUpRight className="h-4 w-4" />

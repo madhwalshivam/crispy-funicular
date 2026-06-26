@@ -65,6 +65,37 @@ body {
   padding-inline: 1.5rem;
 }
 
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 640px) {
+    padding-block: 6rem;
+  }
+  @media (width >= 1024px) {
+    padding-block: 8rem;
+  }
+}
+
+@utility section-gap {
+  margin-top: 2.5rem;
+  @media (width >= 640px) {
+    margin-top: 4rem;
+  }
+}
+
+@utility card-pad {
+  padding: 1.25rem;
+  @media (width >= 640px) {
+    padding: 1.75rem;
+  }
+}
+
+@utility card-radius {
+  border-radius: 1rem;
+  @media (width >= 640px) {
+    border-radius: 1.5rem;
+  }
+}
+
 @layer utilities {
   .font-display {
     font-family: var(--font-bebas), sans-serif;

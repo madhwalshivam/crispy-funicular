@@ -12,11 +12,13 @@ const u = (id: string, w = 1200) =>
 
 export const images = {
   hero: u("1599058917212-d750089bc07e", 1600),
+  heroMobile: u("1546483875-ad9014c88eba", 900),
   heroAccent: u("1583454110551-21f2fa2afe61", 900),
   about: u("1517836357463-d25dfeac3438", 1100),
   aboutSmall: u("1605296867304-46d5465a13f1", 700),
   transformationBefore: u("1571019613454-1cb2f99b2d8b", 900),
   transformationAfter: u("1594737625785-a6cbdabd333c", 900),
+  transformationSubject: u("1583454110551-21f2fa2afe61", 1200),
   cta: u("1534438327276-14e5300c3a48", 1600),
   gallery: [
     u("1583454110551-21f2fa2afe61", 800),
@@ -140,10 +142,20 @@ export const stats = [
 ];
 
 export const transformationStats = [
-  { value: 18, suffix: "kg", label: "Avg. Fat Lost" },
-  { value: 12, suffix: "wks", label: "Avg. Timeframe" },
+  { value: 16, suffix: "kg", label: "Fat Lost" },
+  { value: 12, suffix: "wks", label: "Timeframe" },
   { value: 1, suffix: "st", label: "Muscle-Up Unlocked" },
 ];
+
+export const featuredTransformation = {
+  name: "Arjun Mehta",
+  role: "Pro member · 12 weeks",
+  quote:
+    "In 12 weeks I lost 16kg, got my first muscle-up, and completely changed how I see what my body can do. Gravics didn't just give me a workout — they gave me a system I'll use for life.",
+  photo: images.transformationSubject,
+  beforeLabel: "Week 0",
+  afterLabel: "Week 12",
+};
 
 export type Testimonial = {
   name: string;
@@ -284,6 +296,16 @@ export const contact = {
   address: "C-2/20, C-2 Block, Janakpuri, New Delhi, Delhi 110058",
   mapQuery: "Gravics calisthenics, C-2 Block, Janakpuri, New Delhi 110058",
   hours: "Open Daily · Closes 11:00 PM",
+};
+
+const whatsappDigits = contact.phone.replace(/\D/g, "");
+
+export const whatsapp = {
+  phone: "8799795821",
+  href: `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    "Hi Gravics! I'd like to know more about your coaching programs.",
+  )}`,
+  label: "Chat on WhatsApp",
 };
 
 export const socials = [

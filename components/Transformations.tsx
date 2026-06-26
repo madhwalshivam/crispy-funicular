@@ -1,25 +1,43 @@
-import { Quote, UserRound, ImagePlus } from "lucide-react";
-import { transformationStats } from "@/lib/content";
+import Image from "next/image";
+import { Quote } from "lucide-react";
+import { featuredTransformation, transformationStats } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 
-function CompareCard({ label, badge }: { label: string; badge: string }) {
-  const isAfter = badge === "After";
+function CompareCard({
+  label,
+  badge,
+  src,
+  alt,
+  variant,
+}: {
+  label: string;
+  badge: string;
+  src: string;
+  alt: string;
+  variant: "before" | "after";
+}) {
+  const isAfter = variant === "after";
   return (
     <div
-      className={`relative flex aspect-[3/4] flex-col items-center justify-center overflow-hidden rounded-2xl border ${
-        isAfter ? "border-brand/40 bg-gradient-to-b from-brand/15 to-surface" : "border-white/10 bg-surface/60"
+      className={`relative aspect-[3/4] overflow-hidden rounded-2xl border ${
+        isAfter ? "border-brand/40" : "border-white/10"
       }`}
     >
-      <div className="grain absolute inset-0 opacity-40" />
-      <UserRound
-        className={`h-24 w-24 ${isAfter ? "text-brand" : "text-white/25"}`}
-        strokeWidth={1}
-        aria-hidden="true"
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(min-width: 1024px) 22vw, 45vw"
+        className={
+          isAfter
+            ? "object-cover object-[center_42%] contrast-[1.05] saturate-[1.08]"
+            : "object-cover object-[center_28%] scale-110 brightness-[1.06] contrast-[0.86] saturate-0"
+        }
       />
-      <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-mute">
-        <ImagePlus className="h-3.5 w-3.5" /> Your photo here
-      </span>
+      {!isAfter && <div className="absolute inset-0 bg-ink/25" />}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+      <div className="grain absolute inset-0 opacity-30" />
       <span
         className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest ${
           isAfter ? "bg-brand text-white" : "bg-white/15 text-white backdrop-blur"
@@ -33,8 +51,10 @@ function CompareCard({ label, badge }: { label: string; badge: string }) {
 }
 
 export default function Transformations() {
+  const { name, role, quote, photo, beforeLabel, afterLabel } = featuredTransformation;
+
   return (
-    <section id="transformations" className="relative overflow-hidden bg-ink-soft py-24 sm:py-32">
+    <section id="transformations" className="relative overflow-hidden bg-ink-soft section-y">
       <div className="pointer-events-none absolute right-0 top-1/3 h-96 w-96 rounded-full bg-brand/10 blur-[140px]" />
       <div className="container-x relative">
         <SectionHeading
@@ -44,36 +64,50 @@ export default function Transformations() {
           description="No filters, no shortcuts — just consistent coaching and the proof of what it builds."
         />
 
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
+        <div className="section-gap grid items-center gap-8 sm:gap-12 lg:grid-cols-2">
           <Reveal direction="right">
             <div className="grid grid-cols-2 gap-4">
-              <CompareCard label="Week 0" badge="Before" />
-              <CompareCard label="Week 12" badge="After" />
+              <CompareCard
+                label={beforeLabel}
+                badge="Before"
+                src={photo}
+                alt={`${name} before 12-week transformation`}
+                variant="before"
+              />
+              <CompareCard
+                label={afterLabel}
+                badge="After"
+                src={photo}
+                alt={`${name} after 12-week transformation`}
+                variant="after"
+              />
             </div>
           </Reveal>
 
           <div>
             <Reveal>
-              <div className="relative rounded-3xl border border-line bg-surface/60 p-8 shadow-premium">
+              <div className="relative card-radius border border-line bg-surface/60 card-pad shadow-premium">
                 <Quote className="h-10 w-10 text-brand" />
-                <p className="mt-4 text-lg leading-relaxed text-white/90">
-                  &ldquo;In 12 weeks I lost 16kg, got my first muscle-up, and completely changed how
-                  I see what my body can do. Gravics didn&apos;t just give me a workout — they gave me a
-                  system I&apos;ll use for life.&rdquo;
-                </p>
+                <p className="mt-4 text-lg leading-relaxed text-white/90">&ldquo;{quote}&rdquo;</p>
                 <div className="mt-6 flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand/25 to-surface-2 text-brand ring-2 ring-brand/40">
-                    <UserRound className="h-6 w-6" strokeWidth={1.6} />
-                  </span>
+                  <div className="relative h-12 w-12 overflow-hidden rounded-full ring-2 ring-brand/40">
+                    <Image
+                      src={photo}
+                      alt={name}
+                      fill
+                      sizes="48px"
+                      className="object-cover object-[center_30%]"
+                    />
+                  </div>
                   <div>
-                    <p className="font-semibold text-white">Arjun Mehta</p>
-                    <p className="text-sm text-mute">Pro member · 12 weeks</p>
+                    <p className="font-semibold text-white">{name}</p>
+                    <p className="text-sm text-mute">{role}</p>
                   </div>
                 </div>
               </div>
             </Reveal>
 
-            <div className="mt-8 grid grid-cols-3 gap-4">
+            <div className="mt-6 grid grid-cols-3 gap-4 sm:mt-8">
               {transformationStats.map((s, i) => (
                 <Reveal key={s.label} delay={0.1 + i * 0.08}>
                   <div className="rounded-2xl border border-line bg-surface/40 p-5 text-center">

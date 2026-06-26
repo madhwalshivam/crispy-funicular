@@ -16,7 +16,7 @@ const captions = [
 
 export default function Gallery() {
   return (
-    <section className="relative bg-ink-soft py-24 sm:py-32">
+    <section className="relative bg-ink-soft section-y">
       <div className="container-x">
         <SectionHeading
           eyebrow="Gallery"
@@ -25,7 +25,7 @@ export default function Gallery() {
           description="Real sessions, real athletes, real intensity. A glimpse into the training and the community."
         />
 
-        <div className="mt-16 columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4">
+        <div className="section-gap columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-3 sm:[&>*]:mb-4">
           {images.gallery.map((src, i) => (
             <Reveal key={src} delay={(i % 4) * 0.06}>
               <figure

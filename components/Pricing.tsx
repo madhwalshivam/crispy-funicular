@@ -5,7 +5,7 @@ import Reveal from "./ui/Reveal";
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative bg-ink py-24 sm:py-32">
+    <section id="pricing" className="relative bg-ink section-y">
       <div className="container-x">
         <SectionHeading
           eyebrow="Pricing"
@@ -14,11 +14,11 @@ export default function Pricing() {
           description="Simple, transparent plans. No contracts, cancel anytime. Every plan includes the Gravics app and community."
         />
 
-        <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
+        <div className="section-gap grid items-stretch gap-4 sm:gap-6 lg:grid-cols-3">
           {plans.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 0.1}>
               <article
-                className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-300 ${
+                className={`relative flex h-full flex-col card-radius border card-pad transition-all duration-300 ${
                   plan.featured
                     ? "border-brand bg-gradient-to-b from-brand/15 to-surface red-glow lg:-translate-y-4 lg:scale-[1.02]"
                     : "border-line bg-surface/50 hover:border-brand/40 hover:shadow-premium"
@@ -36,7 +36,7 @@ export default function Pricing() {
                 <p className="mt-2 text-sm text-mute">{plan.description}</p>
 
                 <div className="mt-6 flex items-end gap-1">
-                  <span className="font-display text-6xl text-white">{plan.price}</span>
+                  <span className="font-display text-5xl text-white sm:text-6xl">{plan.price}</span>
                   <span className="mb-2 text-sm text-mute">{plan.period}</span>
                 </div>
 

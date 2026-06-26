@@ -72,7 +72,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-brand transition-all duration-300 hover:bg-brand-dark hover:shadow-[0_0_30px_-5px_rgba(214,0,0,0.8)] sm:inline-flex"
+            className="inline-flex rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white shadow-brand transition-all duration-300 hover:bg-brand-dark hover:shadow-[0_0_30px_-5px_rgba(214,0,0,0.8)] sm:px-6 sm:py-2.5 sm:text-sm"
           >
             Join Now
           </a>

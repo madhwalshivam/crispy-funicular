@@ -14,16 +14,24 @@ export default function Hero() {
       {/* Background image */}
       <div className="absolute inset-0">
         <Image
+          src={images.heroMobile}
+          alt="Calisthenics athlete training"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_35%] opacity-55 lg:hidden"
+        />
+        <Image
           src={images.hero}
           alt="Calisthenics athlete training"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-40"
+          className="hidden object-cover object-center opacity-40 lg:block"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
-        <div className="grain absolute inset-0 opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/45 to-ink/25 lg:from-ink lg:via-ink/85 lg:to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/50 lg:from-ink lg:to-ink/60" />
+        <div className="grain absolute inset-0 opacity-40 lg:opacity-60" />
       </div>
 
       {/* Lighting glows */}

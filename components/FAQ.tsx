@@ -11,8 +11,8 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="relative bg-ink py-24 sm:py-32">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <section className="relative bg-ink section-y">
+      <div className="container-x grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             eyebrow="FAQ"

@@ -5,13 +5,13 @@ import Counter from "./ui/Counter";
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-ink py-20">
+    <section className="relative overflow-hidden bg-ink py-14 sm:py-20">
       <div className="absolute inset-0">
         <Image src={images.cta} alt="" fill sizes="100vw" className="object-cover opacity-15" />
         <div className="absolute inset-0 bg-gradient-to-r from-brand/20 via-ink/90 to-ink" />
       </div>
       <div className="container-x relative">
-        <div className="grid gap-8 rounded-3xl border border-line glass px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 rounded-3xl border border-line glass px-5 py-8 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="text-center">
               <p className="font-display text-5xl text-white sm:text-6xl">

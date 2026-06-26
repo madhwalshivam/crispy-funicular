@@ -17,7 +17,7 @@ export default function SectionHeading({
 }) {
   const alignCls = align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
   return (
-    <div className={`flex flex-col ${alignCls} max-w-2xl gap-4`}>
+    <div className={`flex flex-col ${alignCls} max-w-2xl gap-3 sm:gap-4`}>
       {eyebrow && (
         <Reveal>
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-brand">
@@ -28,7 +28,7 @@ export default function SectionHeading({
       )}
       <Reveal delay={0.05}>
         <h2
-          className={`font-heading text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${
+          className={`font-heading text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${
             light ? "text-white" : "text-white"
           }`}
         >
